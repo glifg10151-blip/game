@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starship Log - Drifting Through the Void</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inconsolata:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="system-boot">
+                <div class="boot-text">SYSTEM INITIALIZING...</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Background Image with Parallax -->
+    <div class="background-container">
+        <div class="background-image" data-speed="0.5"></div>
+        <div class="background-overlay"></div>
+    </div>
+    
+    <!-- Audio Control -->
+    <button class="audio-toggle" aria-label="Toggle ambient sound">
+        <svg class="audio-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path class="speaker" d="M3 9v6h4l5 5V4L7 9H3z"/>
+            <path class="sound-waves" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM19 12c0 .64-.05 1.26-.15 1.86l1.06 1.06c.29-.65.44-1.35.44-2.09 0-2.76-1.56-5.14-3.85-6.35l-1.06 1.06c1.48.73 2.56 2.26 2.56 4.02z"/>
+        </svg>
+    </button>
+    
+    <!-- Navigation Console -->
+    <nav class="nav-console">
+        <button class="nav-button" data-target="hero">
+            <span class="nav-icon">◉</span>
+            <span class="nav-label">HOME</span>
+        </button>
+        <button class="nav-button" data-target="logs">
+            <span class="nav-icon">▣</span>
+            <span class="nav-label">LOGS</span>
+        </button>
+        <button class="nav-button" data-target="contact">
+            <span class="nav-icon">◈</span>
+            <span class="nav-label">SIGNAL</span>
+        </button>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <div class="scanline"></div>
+                <h1 class="hero-title glitch-text" data-text="Log Entry: Drifting Through the Void">
+                    Log Entry: Drifting Through the Void
+                </h1>
+                <div class="hero-subtitle">
+                    <span class="typing-text">Captain's Journal - Stardate Unknown</span>
+                    <span class="cursor">_</span>
+                </div>
+                <div class="hero-indicators">
+                    <div class="indicator">
+                        <span class="indicator-label">SYSTEM</span>
+                        <span class="indicator-value flicker">CRITICAL</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">OXYGEN</span>
+                        <span class="indicator-value">47%</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">LOCATION</span>
+                        <span class="indicator-value">UNKNOWN</span>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>SCROLL TO ACCESS LOGS</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+        
+        <!-- Log Entries Section -->
+        <section id="logs" class="logs-section">
+            <div class="section-header">
+                <h2 class="section-title">RECOVERED LOG ENTRIES</h2>
+                <div class="data-stream"></div>
+            </div>
+            
+            <div class="logs-container">
+                <!-- Log Entry 1 -->
+                <article class="log-entry" data-entry="001">
+                    <div class="log-header">
+                        <span class="log-number">ENTRY.001</span>
+                        <span class="log-date">2157.03.14</span>
+                    </div>
+                    <h3 class="log-title">The Awakening</h3>
+                    <div class="log-content">
+                        <p>Woke up to the hum of failing engines. The stars outside blur into streaks of light, time itself seeming to bend around our vessel. How long have I been in stasis? The ship's chronometer displays corrupted data, jumping between years like a broken compass.</p>
+                        <p>Emergency protocols engaged. Life support holding at 47%. The crew... where is the crew?</p>
+                    </div>
+                    <div class="log-footer">
+                        <div class="data-corruption">▓▓▓░░░░░░░</div>
+                        <button class="decrypt-btn">DECRYPT</button>
+                    </div>
+                </article>
+                
+                <!-- Log Entry 2 -->
+                <article class="log-entry" data-entry="002">
+                    <div class="log-header">
+                        <span class="log-number">ENTRY.002</span>
+                        <span class="log-date">2157.██.██</span>
+                    </div>
+                    <h3 class="log-title">Cosmic Reflections</h3>
+                    <div class="log-content">
+                        <p>The void speaks in frequencies beyond human comprehension. I've started seeing patterns in the cosmic radiation, messages perhaps, or merely the mind's desperate attempt to find meaning in chaos.</p>
+                        <p>Navigation systems show we're approaching something massive. The gravitational readings are... impossible. Whatever lies ahead defies our understanding of physics.</p>
+                    </div>
+                    <div class="log-footer">
+                        <div class="data-corruption">▓▓▓▓▓░░░░░</div>
+                        <button class="decrypt-btn">DECRYPT</button>
+                    </div>
+                </article>
+                
+                <!-- Log Entry 3 -->
+                <article class="log-entry corrupted" data-entry="003">
+                    <div class="log-header">
+                        <span class="log-number">ENTRY.003</span>
+                        <span class="log-date">████.██.██</span>
+                    </div>
+                    <h3 class="log-title">S̸̰̈ỷ̶̺s̷̱̾t̶̰̄e̸̱͐m̷̱̾ ̸̣̇F̷̱̈́ä̶̱́ḭ̸̇l̷̺̾ụ̸̉r̶̰̈́e̷̱͐</h3>
+                    <div class="log-content glitch-container">
+                        <p class="glitch-text" data-text="[DATA CORRUPTED] The boundaries between dream and reality dissolve. I can hear them now, whispers from the quantum foam. They say we were never meant to travel this far, that some thresholds should remain uncrossed.">[DATA CORRUPTED] The boundaries between dream and reality dissolve. I can hear them now, whispers from the quantum foam. They say we were never meant to travel this far, that some thresholds should remain uncrossed.</p>
+                    </div>
+                    <div class="log-footer">
+                        <div class="data-corruption">▓▓▓▓▓▓▓▓▓▓</div>
+                        <button class="decrypt-btn disabled">LOCKED</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <!-- Contact/Signal Section -->
+        <section id="contact" class="contact-section">
+            <div class="contact-container">
+                <h2 class="section-title">DISTRESS BEACON</h2>
+                <div class="signal-status">
+                    <span class="signal-indicator pulse"></span>
+                    <span>TRANSMITTING ON ALL FREQUENCIES</span>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="sender-id">SENDER ID</label>
+                        <input type="text" id="sender-id" class="console-input" placeholder="ENTER_IDENTIFICATION">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">MESSAGE</label>
+                        <textarea id="message" class="console-input" rows="4" placeholder="COMPOSE_TRANSMISSION..."></textarea>
+                    </div>
+                    <button type="submit" class="transmit-btn">
+                        <span class="btn-text">TRANSMIT</span>
+                        <span class="btn-status">READY</span>
+                    </button>
+                </form>
+                
+                <div class="social-beacons">
+                    <a href="#" class="beacon-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="beacon-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="beacon-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Interactive Hotspots -->
+    <div class="hotspot" data-reveal="hidden-message-1" style="top: 35%; left: 20%;">
+        <div class="hotspot-pulse"></div>
+    </div>
+    <div class="hotspot" data-reveal="hidden-message-2" style="top: 60%; left: 75%;">
+        <div class="hotspot-pulse"></div>
+    </div>
+    
+    <!-- Hidden Messages -->
+    <div class="hidden-message" id="hidden-message-1">
+        <div class="message-content">
+            <p>"The stars remember what we forget..."</p>
+        </div>
+    </div>
+    <div class="hidden-message" id="hidden-message-2">
+        <div class="message-content">
+            <p>"Home is but a distant memory now..."</p>
+        </div>
+    </div>
+    
+    <!-- Audio Element -->
+    <audio id="ambient-sound" loop>
+        <source src="ambient-space.mp3" type="audio/mpeg">
+        <source src="ambient-space.ogg" type="audio/ogg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
